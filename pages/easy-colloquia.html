@@ -30,6 +30,20 @@ permalink: /easy-colloquia/
       <h1>Faciliora</h1>
       <h2>Ecce, colloquia faciliora</h2>
 
+      <h3>Facillima</h3>
+      <ul>
+        {% assign files = site.html_pages | where_exp: "page", "page.path
+        contains 'files/'" %} {% assign colloquia_pages = files | where: "type",
+        "Colloquium" | where: "difficulty", "Beginner" | sort: "title" | sort:
+        "sequence" | sort: "author" %} {% for page in colloquia_pages %}
+        <li>
+          <a href="{{ page.url }}">{{ page.author }}: {{ page.title }}</a>
+          <div class="subtitle">{{page.subtitle}}</div>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <h3>Faciliora</h3>
       <ul>
         {% assign files = site.html_pages | where_exp: "page", "page.path
         contains 'files/'" %} {% assign colloquia_pages = files | where: "type",
